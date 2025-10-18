@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medicine Management - Login Intro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to top, #74ebd5, #acb6e5);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    canvas#particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .cloud-area {
+      position: relative;
+      width: 100%;
+      height: 80%;
+      z-index: 2;
+    }
+
+    .cloud {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 60px 20px 0 -10px #fff, -60px 20px 0 -10px #fff, 0 40px 0 -15px #fff;
+      padding: 25px 40px;
+      color: #333;
+      font-size: 1.2rem;
+      text-align: center;
+      animation: floatIn 1.5s ease-out forwards;
+      opacity: 0;
+      transform: translateY(50px) scale(0.7);
+    }
+
+    @keyframes floatIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .next-btn {
+      position: absolute;
+      bottom: 30px;
+      background-color: #4a90e2;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      z-index: 3;
+    }
+
+    .next-btn:hover {
+      background-color: #357abd;
+    }
+
+    .login-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255,255,255,0.95);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .login-box input {
+      margin: 10px 0;
+      padding: 10px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .login-box button {
+      padding: 10px 20px;
+      background: #4a90e2;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .title-animate {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 4px #000;
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: fadeInTitle 2s ease-in forwards;
+    }
+
+    @keyframes fadeInTitle {
+      to { opacity: 1; transform: scale(1.05); }
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeInSubtitle 2s ease-in 1.5s forwards;
+    }
+
+    @keyframes fadeInSubtitle {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src=""C:\Users\jashw\Downloads\short-16-320604.mp3"" type="audio/mpeg">
+  </audio>
+
+  <div class="cloud-area" id="cloudArea"></div>
+  <button class="next-btn" onclick="showNext()">Next</button>
+
+  <!-- Animated Title & Subtitle -->
+  <div class="title-animate" id="projectTitle">Medicine Management System</div>
+  <div class="subtitle" id="subtitle">Created by Jashwanth N and Gowtham V</div>
+
+  <!-- Login Box -->
+  <div class="login-box" id="loginBox">
+    <h2><i class="fas fa-capsules"></i> Login</h2>
+    <form method="POST" action="/login">
+      <input type="text" name="username" placeholder="Username" required><br>
+      <input type="password" name="password" placeholder="Password" required><br>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+    const messages = [
+      "Welcome to our Project ☁️",
+      "A Smart Medicine Management System 💊",
+      "Keeps track of medicines, purchases, and sales 📦",
+      "Easy login & user-friendly interface 👨‍⚕️",
+      "Database powered & secure backend 🔐",
+      "Created by Jashwanth N & Gowtham V 🚀"
+    ];
+
+    let index = 0;
+    const cloudArea = document.getElementById("cloudArea");
+    const loginBox = document.getElementById("loginBox");
+    const nextBtn = document.querySelector(".next-btn");
+    const title = document.getElementById("projectTitle");
+    const subtitle = document.getElementById("subtitle");
+
+    const cloudPositions = [
+      { top: "10%", left: "10%" },
+      { top: "20%", left: "60%" },
+      { top: "35%", left: "20%" },
+      { top: "50%", left: "50%" },
+      { top: "65%", left: "30%" },
+      { top: "75%", left: "65%" }
+    ];
+
+    function showNext() {
+      if (index < messages.length) {
+        const cloud = document.createElement("div");
+        cloud.className = "cloud";
+        cloud.innerText = messages[index];
+        cloud.style.top = cloudPositions[index].top;
+        cloud.style.left = cloudPositions[index].left;
+        cloudArea.appendChild(cloud);
+        index++;
+      } else {
+        cloudArea.style.display = "none";
+        nextBtn.style.display = "none";
+        title.style.display = "block";
+        subtitle.style.display = "block";
+        loginBox.style.display = "flex";
+      }
+    }
+
+    // Initialize hidden elements
+    title.style.display = "none";
+    subtitle.style.display = "none";
+
+    // Show first cloud
+    showNext();
+
+    // Particle effect
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createParticles() {
+      for (let i = 0; i < 50; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 10 + 5,
+          speed: Math.random() * 1 + 0.5
+        });
+      }
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+      for (let p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+        p.y -= p.speed;
+        if (p.y < -p.radius) {
+          p.y = canvas.height + p.radius;
+          p.x = Math.random() * canvas.width;
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+
+    createParticles();
+    drawParticles();
+  </script>
+</body>
+</html>

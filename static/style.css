@@ -1,0 +1,118 @@
+/* Universal Styles */
+body {
+    background-color: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* 🔥 LOGIN PAGE DESIGN 🔥 */
+.login-container {
+    background: rgba(30, 30, 30, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 15px rgba(0, 123, 255, 0.3);
+    text-align: center;
+    width: 350px;
+    backdrop-filter: blur(10px);
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #222;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.input-group i {
+    color: #007bff;
+    margin-right: 10px;
+}
+
+.form-control {
+    background: none;
+    border: none;
+    color: white;
+    outline: none;
+    width: 100%;
+}
+
+.btn-custom {
+    background: #007bff;
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-custom:hover {
+    background: #0056b3;
+}
+
+/* 🔥 DASHBOARD DESIGN 🔥 */
+.dashboard-container {
+    text-align: center;
+    width: 80%;
+    max-width: 900px;
+    background: rgba(30, 30, 30, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0px 0px 20px rgba(0, 123, 255, 0.3);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.grid-item {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0px 0px 10px rgba(0, 123, 255, 0.3);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.grid-item i {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #007bff;
+}
+
+.grid-item:hover {
+    background: #007bff;
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-logout {
+    background: #ff4d4d;
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 10px;
+    width: 200px;
+    border-radius: 10px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background: #b30000;
+}
